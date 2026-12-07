@@ -25,7 +25,7 @@ public class TareaSwing extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new FlowLayout());
 
-        
+        //ActionListener en JComboBox (se dispara al cambiar de opción)
         JComboBox<String> combo = new JComboBox<>(new String[]{"Elige", "Uno", "Dos"});
         combo.addActionListener(new ActionListener() {
             @Override
@@ -35,7 +35,7 @@ public class TareaSwing extends JFrame {
         });
         add(combo);
 
-        
+        //KeyListener con keyReleased (se dispara al soltar una tecla)
         JTextField texto = new JTextField(12);
         texto.addKeyListener(new KeyListener() {
             @Override
@@ -47,7 +47,7 @@ public class TareaSwing extends JFrame {
         });
         add(texto);
 
-       
+       //MouseListener con mouseEntered (se dispara al entrar el mouse a la etiqueta)
         JLabel etiqueta = new JLabel("Pasa el mouse aqui :D");
         etiqueta.addMouseListener(new MouseListener() {
             @Override
@@ -61,12 +61,12 @@ public class TareaSwing extends JFrame {
         });
         add(etiqueta);
 
-        
+        //WindowListener (se dispara al minimizar la ventana)
         addWindowListener(new OyenteVentana());
     }
 
     public static void main(String[] args) {
-        
+        // SwingUtilities.invokeLater ejecuta la ventana en el hilo de interfaz de Swing
         SwingUtilities.invokeLater(() -> {
             new TareaSwing().setVisible(true);
         });
